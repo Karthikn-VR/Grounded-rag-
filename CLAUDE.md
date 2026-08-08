@@ -36,12 +36,12 @@ A production-grade Retrieval-Augmented Generation (RAG) system:
 | 14 | Chat service + memory + database | ✅ done + verified |
 | 15 | API routes + DI wiring | ✅ done + verified |
 | 16 | Auth (JWT) | ✅ done + verified |
-| 17 | Frontend (React/Vite) | ⬜ |
-| 18 | Evaluation (RAGAS + benchmarks) | ⬜ |
-| 19 | Docker + CI/CD | ⬜ |
-| 20 | Lint config, observability, repo polish | ⬜ |
+| 17 | Frontend (React/Vite) | ✅ done + verified |
+| 18 | Evaluation (RAGAS + benchmarks) | ✅ done + verified |
+| 19 | Docker + CI/CD | ✅ done + verified |
+| 20 | Lint config, observability, repo polish | ✅ done + verified |
 
-**Test count is 269 passing** (36 ingestion + 21 chunking + 15 embeddings + 26 vector store + 13 retrieval + 17 bm25 + 12 hybrid + 12 reranker + 20 prompts + 13 llm + 30 guardrails + 10 citations + 16 chat + 9 api + 19 auth), ruff clean across `app tests`, `create_app()` boots. Every claim is backed by a test — keep it that way.
+**Test count is 297 passing** (36 ingestion + 21 chunking + 15 embeddings + 26 vector store + 13 retrieval + 17 bm25 + 12 hybrid + 12 reranker + 20 prompts + 13 llm + 30 guardrails + 10 citations + 16 chat + 9 api + 19 auth + 28 evaluation), **strict** ruff clean across `app tests` (`ruff.toml` selects F/E/W/I/UP/B/SIM/RUF/C4/RET/PLC/PERF, E501 ignored), `create_app()` boots. The repo is git-initialized (first commit `93eb022`); `.env.example`, README, `docs/`, `.pre-commit-config.yaml`, and CI workflows are all in place. Every claim is backed by a test — keep it that way.
 
 ## 3. Build contract (applies to every phase)
 
@@ -51,7 +51,7 @@ A production-grade Retrieval-Augmented Generation (RAG) system:
 4. **Domain errors**: raise `AppError` subclasses from `app/core/exceptions.py` (`NotFoundError`, `ValidationError`, `ExternalServiceError`, `ConflictError`, `IngestionError`…) — never bare `Exception`, never return error payloads. Handlers in `main.py` serialize them into `{"error": {"code", "detail"}}`.
 5. **Settings**: every phase adds its config knobs to `app/config/settings.py` (typed, with `Field(description=...)`, defaults imported from `constants.py`) AND to the root `.env` under a `# --- <Phase> ---` comment. Never read `os.environ` directly.
 6. **Tests**: one `tests/test_<feature>.py` per phase, pytest, run from `backend/` (pytest.ini sets `pythonpath = .`, `testpaths = tests`; `conftest.py` silences structlog to WARNING). Fixtures are built **in-test** — no binary/golden files. Include at least one **integration test** exercising the real pipeline.
-7. **Lint**: `ruff check app tests` from `backend/` must pass. `backend/ruff.toml` only documents the FastAPI `Depends` exception. Ruff defaults exclude E501 (long literal lines are fine).
+7. **Lint**: `ruff check app tests` from `backend/` must pass. Since Phase 20, `backend/ruff.toml` runs a **strict ruleset** (`select` = F, E, W, I, UP, B, SIM, RUF, C4, RET, PLC, PERF) with E501 ignored (long literal lines are fine) and the FastAPI `Depends` exception. Intended lazy imports carry `# noqa: PLC0415` on the opening `from X import (` line.
 8. **Heavy deps are opt-in**: torch/sentence-transformers (~2GB) and cross-encoders are NOT installed by default. **Ask the owner before installing anything heavy.** The embedding model loads lazily so the app and tests run without it. (chromadb ~300MB IS installed — the owner approved.)
 9. **Chunks are the unit of retrieval**: every `Chunk` carries `page` + `section` metadata — preserve these into vector-store metadata so later phases can filter and cite.
 10. **No LangChain, no orchestration frameworks.** Hand-rolled code, well-typed, docstringed, matching the surrounding style.
