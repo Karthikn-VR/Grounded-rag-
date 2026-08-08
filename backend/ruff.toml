@@ -1,0 +1,32 @@
+# Ruff configuration for the backend.
+#
+# Strict rule set (Phase 20): pyflakes, pycodestyle, isort, pyupgrade,
+# flake8-bugbear, flake8-simplify, flake8-comprehensions, flake8-return, pylint
+# conventions, ruff-specific rules, and performance. E501 stays off by default —
+# long literal lines are fine here.
+
+[lint]
+select = [
+  "F",    # pyflakes
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "I",    # isort
+  "UP",   # pyupgrade
+  "B",    # flake8-bugbear
+  "SIM",  # flake8-simplify
+  "RUF",  # ruff-specific
+  "C4",   # flake8-comprehensions
+  "RET",  # flake8-return
+  "PLC",  # pylint convention
+  "PERF", # performance
+]
+# Long literal lines are fine here (project convention since Phase 1).
+ignore = ["E501"]
+
+[lint.flake8-bugbear]
+# FastAPI resolves Depends() lazily when building the request; declaring it as
+# a default argument is the documented, idiomatic pattern.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[lint.isort]
+known-first-party = ["app"]

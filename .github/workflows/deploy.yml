@@ -1,0 +1,25 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Validate the compose file before any real deployment hook runs.
+      - name: Validate compose config
+        run: docker compose config -q
+
+      # Build the backend image to catch Dockerfile regressions early. The
+      # image installs the full runtime requirements (torch, sentence-
+      # transformers), so this job is heavy and intentionally manual.
+      - name: Build backend image
+        run: docker compose build backend
+
+      # Real CD hooks (docker push, ssh deploy, terraform apply, …) go here once
+      # a deployment target exists.
+      - name: Deploy
+        run: echo "CD hooks go here (e.g. docker compose push / ssh deploy)."

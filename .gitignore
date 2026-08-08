@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+*.local
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Data
+data/raw/*
+data/processed/*
+data/chunks/*
+data/embeddings/*
+data/uploads/*
+data/*.db
+data/*.db-wal
+data/*.db-shm
+!data/**/.gitkeep
+chroma_db/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings (machine-specific permissions)
+.claude/settings.local.json
+
+# Logs
+*.log

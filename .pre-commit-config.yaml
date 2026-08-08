@@ -1,0 +1,20 @@
+# Pre-commit hooks. Install once with:
+#   pre-commit install
+# then every commit runs the hooks below. The ruff hook uses the backend's
+# ruff.toml (strict rule set) and auto-fixes import sorting.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.1
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^backend/(app|tests)/
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict

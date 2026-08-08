@@ -1,0 +1,32 @@
+# Production runtime dependencies.
+#
+# Heavy model deps (sentence-transformers -> torch, ragas) are OPTIONAL and load
+# lazily on first use, so the app and its tests run without them. Install this
+# file fully only on machines that embed/evaluate (see requirements-dev.txt for
+# the lighter CI/test subset).
+
+# FastAPI
+fastapi>=0.111,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+httpx>=0.27,<1.0
+
+# RAG / ML (heavy deps load lazily)
+sentence-transformers>=3.0,<4.0
+chromadb>=1.0,<2.0
+tiktoken>=0.7,<1.0
+
+# Documents / parsing
+pypdf>=4.0,<5.0
+python-docx>=1.1,<2.0
+
+# Observability
+structlog>=24.1,<25.0
+
+# Evaluation (optional, loaded lazily by app/evaluation/ragas_eval.py)
+ragas>=0.1,<1.0
+
+# Utils
+python-dotenv>=1.0,<2.0
